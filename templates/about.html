@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Donation Site{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1>{{ page_title }}</h1>
+    <p>{{ mission }}</p>
+  </section>
+
+  <section style="padding: 4rem 0;">
+    <div class="card">
+      <h2>Our Story</h2>
+      <p>Founded with a vision to make charitable giving more accessible and impactful, our platform connects generous
+        donors with causes that matter most. We believe that every contribution, no matter the size, can create
+        meaningful change in the world.</p>
+
+      <h3 style="margin-top: 2rem;">Our Values</h3>
+      <ul style="margin: 1rem 0; padding-left: 2rem;">
+        <li><strong>Transparency:</strong> Every donation is tracked and reported</li>
+        <li><strong>Impact:</strong> We ensure funds reach those who need them most</li>
+        <li><strong>Community:</strong> Building bridges between donors and recipients</li>
+        <li><strong>Innovation:</strong> Using technology to make giving easier</li>
+      </ul>
+
+      <p style="margin-top: 2rem;">Join us in making a difference. Together, we can create a better world for everyone.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}

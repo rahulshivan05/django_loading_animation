@@ -1,0 +1,200 @@
+{% comment 'Testing' %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Donation Site{% endblock %}</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/loader.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body{% if not show_loader %} class="no-loader" {% endif %}>
+
+  {% if show_loader %}
+  Loader Overlay
+  <div id="loader-overlay">
+    <!-- Skip button -->
+    <button id="skip-btn" onclick="skipLoader()">Skip Animation ⏭</button>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Loading text -->
+    <div class="loading-text" id="loading-text">LOADING... 0%</div>
+
+    <!-- Background particles -->
+    <div id="particles-container"></div>
+
+    <div id="loader">
+      <div class="shadow"></div>
+      <div class="ball" id="ball"></div>
+      <div class="emoji" id="emoji">🎉</div>
+      <div class="sparkle" id="sparkle1" style="top: 5px; left: 15px;">✨</div>
+      <div class="sparkle" id="sparkle2" style="top: 25px; right: 10px;">⭐</div>
+      <div class="sparkle" id="sparkle3" style="bottom: 35px; left: 5px;">💫</div>
+      <div class="sparkle" id="sparkle4" style="top: 40px; left: 35px;">🌟</div>
+      <div class="sparkle" id="sparkle5" style="bottom: 50px; right: 20px;">✨</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <div id="main-content" {% if show_loader %} style="display: none;" {% endif %}>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-container">
+          <a href="{% url 'main:home' %}" class="logo">💖 DonateNow</a>
+          <ul class="nav-links">
+            <li><a href="{% url 'main:home' %}">Home</a></li>
+            <li><a href="{% url 'main:about' %}">About</a></li>
+            <li><a href="{% url 'main:donate' %}">Donate</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 DonateNow. Making a difference together. 💝</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/loader.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+  </body>
+
+</html>
+{% endcomment %}
+
+
+<!-- 2nd One -->
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}Donation Site{% endblock %}</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/loader.css' %}">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body{% if not show_loader %} class="no-loader" {% endif %}
+  data-loader-enabled="{{ loader_enabled|yesno:'true,false' }}">
+
+  {% if show_loader %}
+  <!-- Loader Overlay -->
+  <div id="loader-overlay">
+    <!-- Enhanced Skip button with options -->
+    <div style="position: fixed; top: 20px; right: 20px; z-index: 10001;">
+      <button id="skip-btn" onclick="skipLoader()">Skip This Time ⏭</button>
+      <button id="disable-btn" onclick="disableLoaderPermanently()"
+        style="background: rgba(255,0,0,0.2); border: 2px solid rgba(255,0,0,0.3); color: white; padding: 8px 16px; border-radius: 20px; cursor: pointer; backdrop-filter: blur(10px); transition: all 0.3s ease; font-size: 12px; margin-top: 5px; display: block;">
+        Disable Forever ❌
+      </button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Loading text -->
+    <div class="loading-text" id="loading-text">LOADING... 0%</div>
+
+    <!-- Background particles -->
+    <div id="particles-container"></div>
+
+    <div id="loader">
+      <div class="shadow"></div>
+      <div class="ball" id="ball"></div>
+      <div class="emoji" id="emoji">🎉</div>
+      <div class="sparkle" id="sparkle1" style="top: 5px; left: 15px;">✨</div>
+      <div class="sparkle" id="sparkle2" style="top: 25px; right: 10px;">⭐</div>
+      <div class="sparkle" id="sparkle3" style="bottom: 35px; left: 5px;">💫</div>
+      <div class="sparkle" id="sparkle4" style="top: 40px; left: 35px;">🌟</div>
+      <div class="sparkle" id="sparkle5" style="bottom: 50px; right: 20px;">✨</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Main Content -->
+  <div id="main-content" {% if show_loader %} style="display: none;" {% endif %}>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-container">
+          <a href="{% url 'main:home' %}" class="logo">💖 DonateNow</a>
+          <ul class="nav-links">
+            <li><a href="{% url 'main:home' %}">Home</a></li>
+            <li><a href="{% url 'main:about' %}">About</a></li>
+            <li><a href="{% url 'main:donate' %}">Donate</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'main:admin_controls' %}">Admin</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2025 DonateNow. Making a difference together. 💝</p>
+        {% if not loader_enabled %}
+        <p style="font-size: 0.8em; opacity: 0.7;">
+          Loader is currently disabled.
+          {% if user.is_staff %}
+          <button onclick="enableLoaderPermanently()"
+            style="background: none; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+            Enable Loader
+          </button>
+          {% endif %}
+        </p>
+        {% endif %}
+      </div>
+    </footer>
+  </div>
+
+  <!-- CSRF Token for AJAX requests -->
+  {% csrf_token %}
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/loader.js' %}"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+  </body>
+
+</html>

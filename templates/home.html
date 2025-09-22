@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Donation Site{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1>{{ page_title }}</h1>
+    <p>{{ hero_text }}</p>
+    <a href="{% url 'main:donate' %}" class="btn btn-primary">Start Donating Now 💝</a>
+  </section>
+
+  <section style="padding: 4rem 0;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+      <div class="card">
+        <h3>🤝 Help Communities</h3>
+        <p>Your donations directly support local communities in need, providing essential resources and services.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌱 Environmental Impact</h3>
+        <p>Support eco-friendly initiatives that help preserve our planet for future generations.</p>
+      </div>
+
+      <div class="card">
+        <h3>📚 Education Support</h3>
+        <p>Fund educational programs that give underprivileged children access to quality learning opportunities.</p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

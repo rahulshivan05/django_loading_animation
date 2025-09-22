@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Donation Site{% endblock %}
+
+{% block content %}
+<div class="container">
+  <section class="hero">
+    <h1>{{ page_title }}</h1>
+    <p>Manage site-wide loader settings</p>
+  </section>
+
+  <div style="max-width: 600px; margin: 2rem auto;">
+    <div class="card">
+      <h3>Loader Configuration</h3>
+
+      <div style="margin: 2rem 0;">
+        <p><strong>Current Status:</strong>
+          <span style="color: {{ loader_enabled|yesno:'green,red' }}; font-weight: bold;">
+            {{ loader_enabled|yesno:'Enabled,Disabled' }}
+          </span>
+        </p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; margin: 2rem 0;">
+        {% if loader_enabled %}
+        <button onclick="disableLoaderGlobally()" class="btn" style="background: #ff6b6b; color: white;">
+          🚫 Disable Loader Globally
+        </button>
+        {% else %}
+        <button onclick="enableLoaderGlobally()" class="btn" style="background: #4ecdc4; color: white;">
+          ✅ Enable Loader Globally
+        </button>
+        {% endif %}
+      </div>
+
+      <div id="admin-status" style="margin-top: 1rem;"></div>
+
+      <hr style="margin: 2rem 0;">
+
+      <h4>Usage Information:</h4>
+      <ul style="text-align: left; margin: 1rem 0;">
+        <li><strong>Current Behavior:</strong> Loader shows on every page reload</li>
+        <li><strong>Skip This Time:</strong> Users can skip for current page load only</li>
+        <li><strong>Disable Forever:</strong> Users can disable permanently</li>
+        <li><strong>Global Control:</strong> Admin can enable/disable for all users</li>
+      </ul>
+
+      <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin-top: 1rem;">
+        <h5>Test URLs:</h5>
+        <ul style="text-align: left;">
+          <li><a href="{% url 'main:home' %}" target="_blank">Normal load (with loader)</a></li>
+          <li><a href="{% url 'main:home' %}?skip_loader=true" target="_blank">Skip loader this time</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  async function disableLoaderGlobally() {
+    if (!confirm('This will disable the loader for all users. Are you sure?')) return;
+
+    try {
+      const response = await fetch('{% url "main:disable_loader" %}', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': '{{ csrf_token }}'
+        }
+      });
+
+      const data = await response.json();
+      const statusDiv = document.getElementById('admin-status');
+
+      if (data.success) {
+        statusDiv.innerHTML = '<div style="color: green;">✅ Loader disabled globally. Refresh to see changes.</div>';
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        statusDiv.innerHTML = '<div style="color: red;">❌ Failed to disable loader.</div>';
+      }
+    } catch (error) {
+      document.getElementById('admin-status').innerHTML = '<div style="color: red;">❌ Error: ' + error.message + '</div>';
+    }
+  }
+
+  async function enableLoaderGlobally() {
+    try {
+      const response = await fetch('{% url "main:enable_loader" %}', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': '{{ csrf_token }}'
+        }
+      });
+
+      const data = await response.json();
+      const statusDiv = document.getElementById('admin-status');
+
+      if (data.success) {
+        statusDiv.innerHTML = '<div style="color: green;">✅ Loader enabled globally. Refresh to see changes.</div>';
+        setTimeout(() => location.reload(), 2000);
+      } else {
+        statusDiv.innerHTML = '<div style="color: red;">❌ Failed to enable loader.</div>';
+      }
+    } catch (error) {
+      document.getElementById('admin-status').innerHTML = '<div style="color: red;">❌ Error: ' + error.message + '</div>';
+    }
+  }
+</script>
+{% endblock %}
